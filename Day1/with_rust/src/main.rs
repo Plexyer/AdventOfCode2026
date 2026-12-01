@@ -1,20 +1,23 @@
 use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
-use serde_json::from_str
+use serde_json::from_str;
 
 #[derive(Serialize, Deserialize)]
 struct Numbers {
-    numbers: u32
+    numbers: Vec<u32>
 }
 
 fn task1()
 
 fn main() {
-    test_input = [57,57,55,57,76,78,57,45,43,78,43,76,43,78,57,45,57,76,43,43,76]
+    let test_input = [57,57,55,57,76,78,57,45,43,78,43,76,43,78,57,45,57,76,43,43,76]
     test_result_task1 = 186276
     test_result_task2 = 193050
 
-    let numbers: Numbers = from_str(data)?;
+    let input = std::fs::read_to_string("input.JSON")
+        .expect("Failed to read input.JSON");
+    let numbers: Numbers = from_str(&input)
+        .expect("Failed to parse input.JSON");
 
     test_restults = main(test_input)
     main_results = main(input_data["numbers"])
