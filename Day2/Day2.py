@@ -39,12 +39,31 @@ def task2(instruction):
 
 
 def task2_brute_force(instruction):
-    result = -5
+    result = 0
 
     count = {}
     for color in instruction:
         count.setdefault(color, 0)
         count[color] += 1
+
+    print("count:", count)
+    print("len(count):", len(count))
+
+    match (len(count)):
+        case 6: 
+            result = -6
+        case 5: 
+            result = -5
+        case 4: 
+            result = -4 
+        case 3:
+            result = -3
+        case 2:
+            result = -2
+        case 1:
+            result = -1
+        case _:
+            result = 0
 
     for i in count.values():
         result += i * 6
@@ -61,7 +80,7 @@ def test():
         print("Test", i[0] + ":", "Succsses" if result == i[1] else "Fail, expected " + str(i[1]) + " but got " + str(result))
 
     for i in instruction2:
-            result = task2(i[0])
+            result = task2_brute_force(i[0])
             print("Test", i[0] + ":", "Succsses" if result == i[1] else "Fail, expected " + str(i[1]) + " but got " + str(result))
     
 
@@ -71,6 +90,6 @@ if __name__ == "__main__":
 
     test()
     print(task1(main_instruction))
-    print(task2(main_instruction))
+    print(task2_brute_force(main_instruction))
 
     
