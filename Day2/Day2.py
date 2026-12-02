@@ -1,5 +1,5 @@
 ORDER = "roygbv"
-NEW_ORDER = "rvobyg"
+NEW_ORDER = "rvbgyo"
 
 def task1(instruction):
     result = 0
@@ -8,12 +8,16 @@ def task1(instruction):
         curr_index = ORDER.index(curr)
         diff = curr_index - prev_index
         if (diff >= 0):
-            result += diff if (diff >= 1) else 6
+            add = diff if (diff >= 1) else 6
+            result += add
         else:
-            result += 6 + diff
+            add = 6 + diff
+            result += add
         prev_index = curr_index
 
     return result
+
+
 
 def task2(instruction):
     count = {}
@@ -32,6 +36,20 @@ def task2(instruction):
 
     return task1(orderd_instruction)
 
+
+
+def task2_brute_force(instruction):
+    result = -5
+
+    count = {}
+    for color in instruction:
+        count.setdefault(color, 0)
+        count[color] += 1
+
+    for i in count.values():
+        result += i * 6
+
+    return result
 
 
 def test():
