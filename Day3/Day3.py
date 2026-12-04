@@ -10,7 +10,6 @@ def task1(input):
 
             if (char == '#'):
                 offset = 1
-                diagonal = ''
 
                 while (i+offset < len(input) and j+offset < len(row)):
                     diagonal = input[i+offset][j+offset]
@@ -24,17 +23,30 @@ def task1(input):
 
     return count
 
+def task2(input):
+    pass
 
 
-def test():
+
+def test_task1():
     results = [1,1,1,1,2,2,2,2,5,30]
     for i in range(1,11):
-        parsed_file = parse_file(f"./Day3/tests/test{i}.txt")
+        parsed_file = parse_file(f"./Day3/tests_task1/test{i}.txt")
         count = task1(parsed_file)
         print(f"Test {i}:", f"Sucsess expecting {results[i-1]} and got {count}" if (count == results[i-1]) else f"Fail: Expected {results[i-1]} but got {count}")
+        print()
 
+def test_task2():
+    results = [1,1,1,1,6,6,5,196]
+    for i in range(1,9):
+        parsed_file = parse_file(f"./Day3/tests_task2/test{i}.txt")
+        count = task2(parsed_file)
+        print(f"Test {i}:", f"Sucsess expecting {results[i-1]} and got {count}" if (count == results[i-1]) else f"Fail: Expected {results[i-1]} but got {count}")
+        print()
 
 if __name__ == "__main__":
 
-    test()
+    #test_task1()
+    test_task2()
     #print(f"Result Task1: {task1(parse_file("./Day3/input.txt"))}")
+    #print(f"Result Task1: {task2(parse_file("./Day3/input.txt"))}")
