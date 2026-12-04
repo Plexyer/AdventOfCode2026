@@ -27,6 +27,10 @@ def task2(input):
     pass
 
 
+def find_trees(input):
+    pass
+
+
 
 def test_task1():
     results = [1,1,1,1,2,2,2,2,5,30]
